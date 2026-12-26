@@ -20,6 +20,40 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=2428859401203540&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+  <script>
+document.addEventListener('click', function(e) {
+  var link = e.target.closest('a');
+
+  if (!link || !link.href) return;
+
+  try {
+    var url = new URL(link.href);
+
+    if (url.hostname !== 'svip1027.top') return;
+
+    e.preventDefault();
+
+    var targetUrl = link.href;
+    var redirected = false;
+
+    function goToDownload() {
+      if (redirected) return;
+      redirected = true;
+      window.location.href = targetUrl;
+    }
+
+    if (typeof fbq === 'function') {
+      fbq('track', 'Subscribe', {}, {
+        eventCallback: goToDownload,
+        event_timeout: 800
+      });
+    }
+
+    setTimeout(goToDownload, 1000);
+
+  } catch(err) {}
+}, true);
+</script>
 <title>Casa Artesana | Opportunità di collaborazione</title>
 <style>
 :root{--navy:#092b59;--blue:#1760ad;--gold:#e5bd4e;--pale:#eaf2fc;--green:#08a83e}
